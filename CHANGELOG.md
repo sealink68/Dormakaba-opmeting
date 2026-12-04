@@ -1,4 +1,13 @@
-# CHANGELOG – Opmeting Mesure v4.2 (opgeschoond)
+# CHANGELOG – Opmeting Mesure v4.3
+
+## Toegangscode (december 2026)
+
+- Voor de app werkt, vult een volledig scherm: dormakaba-logo linksboven, titel, korte tekst, wachtwoordveld en de knop Openen/Ouvrir. Een foute code toont „Code niet juist.” / „Code incorrect.” Teksten staan bij de andere NL/FR-sleutels in `js/data.js` en volgen de bestaande taalwissel.
+- De controle is SHA-256 (`crypto.subtle`) van `dk-apps-gate:` plus de ingevoerde tekst, vergeleken met `accessHash` in `js/config.js`. De code zelf staat niet in de repo.
+- Bij succes bewaart deze browser `dk.gate.unlocked` (de hash). Hetzelfde toestel slaat het scherm over tot 🔒 Vergrendelen in de balk enkel die sleutel wist. Dossiers blijven staan.
+- Zolang het scherm open is, blijft de app verborgen: geen dossier herstellen en geen RAL-palet ophalen. Er is geen service worker.
+
+## v4.2 (opgeschoond)
 
 ## Profieldiktes per kant, alu-montageplaat en meerdere vloergeleiders (oktober 2026)
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Opmeting Mesure v4.2</title>
+  <title>Opmeting Mesure v4.3</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
   <!-- Externe afhankelijkheden (online): Tailwind CDN en Inter-font -->
@@ -13,7 +13,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-locked">
+  <div id="gate" class="gate no-print">
+    <div class="gate-bar">
+      <img class="gate-logo" src="img/dormakaba-logo.svg" width="129" height="14" alt="dormakaba">
+      <div class="flex items-center gap-2">
+        <span class="text-[10px] font-bold text-[#007AFF]" id="gate-lang-lbl-nl" data-lang-side="nl">NL</span>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="gate-lang-toggle" class="sr-only peer" data-lang-toggle>
+          <div class="w-8 h-4 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#007AFF]"></div>
+        </label>
+        <span class="text-[10px] font-bold text-gray-400" id="gate-lang-lbl-fr" data-lang-side="fr">FR</span>
+      </div>
+    </div>
+    <form id="gate-form" class="gate-card" autocomplete="off">
+      <h1 data-i18n="gate_title">Toegangscode</h1>
+      <p class="gate-lead" data-i18n="gate_text">Geef de toegangscode om Opmeting Mesure te openen.</p>
+      <input id="gate-code" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit" id="gate-open" class="gate-open" data-i18n="gate_open">Openen</button>
+      <p id="gate-err" class="gate-err" role="alert" data-i18n="gate_bad" hidden>Code niet juist.</p>
+    </form>
+  </div>
+
   <div class="navbar no-print">
     <button type="button" id="btn-clear-all" class="navbar-btn" data-i18n="nav_clear">Wis Alles</button>
     <button type="button" id="btn-dossiers" class="navbar-btn">Dossiers</button>
@@ -21,17 +42,20 @@
     <button type="button" id="btn-export-json" class="navbar-btn">Export</button>
     <input type="file" id="json-file-input" accept="application/json,.json" hidden>
 
-    <!-- Taalwissel NL/FR -->
+    <!-- Taalwissel, vergrendelen en de overige kopacties -->
+    <div class="navbar-end">
     <div class="flex items-center gap-2 mx-2">
-      <span class="text-[10px] font-bold text-[#007AFF]" id="lang-lbl-nl">NL</span>
+      <span class="text-[10px] font-bold text-[#007AFF]" id="lang-lbl-nl" data-lang-side="nl">NL</span>
       <label class="relative inline-flex items-center cursor-pointer">
-        <input type="checkbox" id="lang-toggle" class="sr-only peer">
+        <input type="checkbox" id="lang-toggle" class="sr-only peer" data-lang-toggle>
         <div class="w-8 h-4 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#007AFF]"></div>
       </label>
-      <span class="text-[10px] font-bold text-gray-400" id="lang-lbl-fr">FR</span>
+      <span class="text-[10px] font-bold text-gray-400" id="lang-lbl-fr" data-lang-side="fr">FR</span>
     </div>
 
+    <button type="button" id="btn-lock" class="navbar-btn lock-btn" title="Vergrendelen" aria-label="Vergrendelen" data-i18n-title="gate_lock">🔒</button>
     <button type="button" id="btn-ios" class="navbar-btn">iOS</button><button class="navbar-btn font-semibold" data-action="print" data-i18n="nav_print">Print PDF</button>
+    </div>
   </div>
 
   <div class="print-only text-center py-4 border-b-2 border-black mb-4">
@@ -698,6 +722,7 @@
   <div class="print-footer"><span id="print-footer-filename"></span> • Page <span class="page-number"></span></div>
 
   <script src="js/core.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/ral.js"></script>

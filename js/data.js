@@ -5,6 +5,11 @@
   /** UI-vertalingen per taal; sleutels komen overeen met data-i18n / data-i18n-placeholder in index.html. */
   Mesure.translations = {
     nl: {
+      gate_title: "Toegangscode",
+      gate_text: "Geef de toegangscode om Opmeting Mesure te openen.",
+      gate_open: "Openen",
+      gate_bad: "Code niet juist.",
+      gate_lock: "Vergrendelen",
       lbl_security: "Security",
       lbl_glastype: "Glastype",
       lbl_glastype_r: "Glastype (R)",
@@ -118,6 +123,11 @@
       btn_gen_pdf: "Genereer PDF / Print"
     },
     fr: {
+      gate_title: "Code d'accès",
+      gate_text: "Entrez le code d'accès pour ouvrir Opmeting Mesure.",
+      gate_open: "Ouvrir",
+      gate_bad: "Code incorrect.",
+      gate_lock: "Verrouiller",
       lbl_security: "Sécurité",
       lbl_glastype: "Type de verre",
       lbl_glastype_r: "Type de verre (D)",

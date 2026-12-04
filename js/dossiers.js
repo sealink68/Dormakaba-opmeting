@@ -110,6 +110,7 @@
 
   /** Bewaar de huidige formulierstatus in het actieve dossier. */
   function save() {
+    if (!persistAllowed()) return;
     const id = ensureActive();
     const db = readDb();
     const current = db.items[id] || {};
@@ -119,7 +120,10 @@
   }
 
   let saveTimer;
+  /** Geen dossier schrijven zolang de toegangscode het scherm nog blokkeert. */
+  const persistAllowed = () => !!(Mesure.gate && Mesure.gate.allowSave);
   function scheduleSave() {
+    if (!persistAllowed()) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(save, SAVE_DELAY_MS);
   }

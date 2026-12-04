@@ -31,6 +31,13 @@
       const text = dict[el.getAttribute('data-i18n-placeholder')];
       if (text) el.placeholder = text;
     });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const text = dict[el.getAttribute('data-i18n-title')];
+      if (text) {
+        el.title = text;
+        el.setAttribute('aria-label', text);
+      }
+    });
   }
 
   /** Vertaal de dynamische select-opties (deurtype, openingswijze, armsoort). */
@@ -55,12 +62,12 @@
   function setLanguage(lang) {
     const isFr = lang === 'fr';
     Mesure.lang = isFr ? 'fr' : 'nl';
-    $('lang-toggle').checked = isFr;
-
-    $('lang-lbl-nl').classList.toggle('text-[#007AFF]', !isFr);
-    $('lang-lbl-nl').classList.toggle('text-gray-400', isFr);
-    $('lang-lbl-fr').classList.toggle('text-[#007AFF]', isFr);
-    $('lang-lbl-fr').classList.toggle('text-gray-400', !isFr);
+    document.querySelectorAll('[data-lang-toggle]').forEach((input) => { input.checked = isFr; });
+    document.querySelectorAll('[data-lang-side]').forEach((el) => {
+      const on = el.getAttribute('data-lang-side') === (isFr ? 'fr' : 'nl');
+      el.classList.toggle('text-[#007AFF]', on);
+      el.classList.toggle('text-gray-400', !on);
+    });
 
     applyTranslations();
     updateSelectOptions();

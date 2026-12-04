@@ -1,4 +1,4 @@
-/* Opmeting Mesure v4.2 – stijlen.
+/* Opmeting Mesure v4.3 – stijlen.
  * Tailwind (CDN) levert de utility-klassen in index.html; dit bestand bevat de iOS-componenten,
  * de extra widgets (validatie, RAL, dossiers) en de printlayout. */
 
@@ -114,6 +114,111 @@ body {
     border: none;
     padding: 0;
     cursor: pointer;
+}
+.lock-btn {
+    font-size: 15px;
+    line-height: 1;
+    padding: 2px 2px;
+    flex: 0 0 auto;
+}
+.navbar-end {
+    display: contents;
+}
+@media (max-width: 520px) {
+    .navbar {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+    .navbar-end {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        width: 100%;
+    }
+    .navbar-end .mx-2 {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+/* ===== Toegangscode ===== */
+body.is-locked .navbar,
+body.is-locked #opmeting-form,
+body.is-locked .print-only,
+body.is-locked #validation-box,
+body.is-locked .print-footer,
+body.is-locked #dossier-dialog {
+    display: none !important;
+}
+.gate {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    background: var(--ios-bg);
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+.gate[hidden],
+body:not(.is-locked) .gate {
+    display: none !important;
+}
+.gate-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.gate-logo {
+    display: block;
+    width: 129px;
+    height: 14px;
+}
+.gate-card {
+    width: min(420px, 100%);
+    margin: 48px auto 0;
+    background: var(--ios-card);
+    border-radius: 12px;
+    padding: 24px 20px 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.gate-card h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+.gate-card .gate-lead {
+    color: var(--ios-gray);
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 16px;
+}
+.gate-card input[type="password"] {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px;
+    border: 1px solid var(--ios-border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: #fff;
+    color: var(--ios-text);
+}
+.gate-open {
+    width: 100%;
+    background: var(--ios-blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 17px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+}
+.gate-err {
+    color: #dc2626;
+    font-size: 14px;
+    margin: 12px 0 0;
 }
 
 /* ===== Validatie ===== */
